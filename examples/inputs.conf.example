@@ -1,0 +1,5 @@
+[perfmon://CPU]
+disabled = 0
+
+[perfmon://Memory]
+disabled = 0
