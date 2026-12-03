@@ -1,0 +1,1 @@
+host=DC sourcetype="PerfmonMk:Memory" | stats min(Available_MBytes) as ram
