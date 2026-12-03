@@ -1,0 +1,1 @@
+sourcetype="PerfmonMk:CPU" instance=_Total | timechart span=1m avg(%_Processor_Time) by host
