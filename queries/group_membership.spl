@@ -1,0 +1,1 @@
+host=DC EventCode IN (4728,4729) | eval Action=case(EventCode=4728,"Added",EventCode=4729,"Removed") | timechart count by Action
