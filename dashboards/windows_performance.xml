@@ -1,0 +1,57 @@
+<form version="1.1">
+  <label>Windows performance</label>
+  <fieldset submitButton="false">
+    <input type="time" token="period">
+      <label>Time range</label>
+      <default><earliest>-60m</earliest><latest>now</latest></default>
+    </input>
+  </fieldset>
+  <row>
+    <panel>
+      <chart>
+        <title>CPU utilization (%)</title>
+        <search>
+          <query>sourcetype="PerfmonMk:CPU" instance=_Total | timechart span=1m avg(%_Processor_Time) by host</query>
+          <earliest>$period.earliest$</earliest>
+          <latest>$period.latest$</latest>
+        </search>
+        <option name="charting.chart">line</option>
+        <option name="charting.legend.placement">bottom</option>
+      </chart>
+    </panel>
+    <panel>
+      <chart>
+        <title>Available memory (MB)</title>
+        <search>
+          <query>sourcetype="PerfmonMk:Memory" | timechart span=1m min(Available_MBytes) by host</query>
+          <earliest>$period.earliest$</earliest>
+          <latest>$period.latest$</latest>
+        </search>
+        <option name="charting.chart">line</option>
+        <option name="charting.legend.placement">bottom</option>
+      </chart>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <single>
+        <title>SRV1 average CPU (%)</title>
+        <search>
+          <query>host=SRV1 sourcetype="PerfmonMk:CPU" instance=_Total | stats avg(%_Processor_Time) as cpu | eval cpu=round(cpu,1)</query>
+          <earliest>$period.earliest$</earliest>
+          <latest>$period.latest$</latest>
+        </search>
+      </single>
+    </panel>
+    <panel>
+      <single>
+        <title>DC minimum available memory (MB)</title>
+        <search>
+          <query>host=DC sourcetype="PerfmonMk:Memory" | stats min(Available_MBytes) as ram</query>
+          <earliest>$period.earliest$</earliest>
+          <latest>$period.latest$</latest>
+        </search>
+      </single>
+    </panel>
+  </row>
+</form>
