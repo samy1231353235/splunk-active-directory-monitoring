@@ -1,0 +1,37 @@
+<form version="1.1">
+  <label>AD group activity</label>
+  <fieldset submitButton="false">
+    <input type="time" token="period">
+      <label>Time range</label>
+      <default><earliest>-60m</earliest><latest>now</latest></default>
+    </input>
+  </fieldset>
+  <row>
+    <panel>
+      <chart>
+        <title>Group operations</title>
+        <search>
+          <query>host=DC EventCode IN (4727,4737,4730) | eval Action=case(EventCode=4727,"Created",EventCode=4737,"Modified",EventCode=4730,"Deleted") | timechart count by Action</query>
+          <earliest>$period.earliest$</earliest>
+          <latest>$period.latest$</latest>
+        </search>
+        <option name="charting.chart">column</option>
+        <option name="charting.legend.placement">bottom</option>
+      </chart>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <chart>
+        <title>Membership changes</title>
+        <search>
+          <query>host=DC EventCode IN (4728,4729) | eval Action=case(EventCode=4728,"Added",EventCode=4729,"Removed") | timechart count by Action</query>
+          <earliest>$period.earliest$</earliest>
+          <latest>$period.latest$</latest>
+        </search>
+        <option name="charting.chart">column</option>
+        <option name="charting.legend.placement">bottom</option>
+      </chart>
+    </panel>
+  </row>
+</form>
