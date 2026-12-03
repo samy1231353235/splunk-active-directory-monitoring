@@ -1,0 +1,1 @@
+host=SRV1 sourcetype="PerfmonMk:CPU" instance=_Total | stats avg(%_Processor_Time) as cpu | eval cpu=round(cpu,1)
