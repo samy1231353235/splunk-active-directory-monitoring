@@ -1,0 +1,1 @@
+sourcetype="PerfmonMk:Memory" | timechart span=1m min(Available_MBytes) by host
